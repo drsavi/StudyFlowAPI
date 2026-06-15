@@ -1,0 +1,65 @@
+# StudyFlow API — Plano B (REST Client)
+# Requisitos: dotnet run + extensão REST Client (VS Code / VS / Rider)
+# Copie os IDs retornados para @courseId e @lessonId após os passos 1 e 5.
+
+@host = http://localhost:5280
+@courseId = 00000000-0000-0000-0000-000000000000
+@lessonId = 00000000-0000-0000-0000-000000000000
+
+### 1. Criar curso
+# @name createCourse
+POST {{host}}/api/courses
+Content-Type: application/json
+
+{
+  "title": "Introdução ao C#",
+  "description": "Primeiros passos com a linguagem"
+}
+
+### 2. Listar cursos
+GET {{host}}/api/courses
+Accept: application/json
+
+### 3. Buscar curso por id
+GET {{host}}/api/courses/{{courseId}}
+Accept: application/json
+
+### 4. Atualizar curso
+PUT {{host}}/api/courses/{{courseId}}
+Content-Type: application/json
+
+{
+  "title": "Introdução ao C# (.NET 8)",
+  "description": "Primeiros passos com ASP.NET Core"
+}
+
+### 5. Criar aula
+# @name createLesson
+POST {{host}}/api/courses/{{courseId}}/lessons
+Content-Type: application/json
+
+{
+  "title": "Variáveis e tipos",
+  "description": "int, string, bool e var"
+}
+
+### 6. Listar aulas
+GET {{host}}/api/courses/{{courseId}}/lessons
+Accept: application/json
+
+### 7. Concluir aula
+PUT {{host}}/api/courses/{{courseId}}/lessons/{{lessonId}}/complete
+Accept: application/json
+
+### 8. Testar erro 400 — título vazio
+POST {{host}}/api/courses
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Deve retornar 400 Bad Request"
+}
+
+### 9. Testar erro 404 — curso inexistente
+GET {{host}}/api/courses/00000000-0000-0000-0000-000000000099
+Accept: application/json
