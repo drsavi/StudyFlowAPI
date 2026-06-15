@@ -44,21 +44,13 @@ public class CourseService : ICourseService
 
     public async Task<CourseResponse> CreateAsync(CreateCourseRequest request)
     {
-        // DTO → Entity
-        var course = new Course
-        {
-            Id = Guid.NewGuid(),
-            Title = request.Title.Trim(),
-            Description = request.Description?.Trim(),
-            CreatedAt = DateTimeOffset.UtcNow
-        };
+        // TODO 1: Criar a entidade Course a partir do DTO
+        // TODO 2: Adicionar a entidade ao DbContext
+        // TODO 3: Salvar as alterações no banco
+        // TODO 4: Converter a entidade para DTO de resposta
 
-        // Persistência com EF Core
-        _context.Courses.Add(course);
-        await _context.SaveChangesAsync();
-
-        // Entity → DTO de resposta
-        return ToResponse(course);
+        await Task.CompletedTask;
+        throw new NotImplementedException("Método será implementado durante a aula.");
     }
 
     public async Task<CourseResponse?> UpdateAsync(Guid id, UpdateCourseRequest request)

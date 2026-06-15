@@ -44,13 +44,11 @@ public class CoursesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<CourseResponse>> Create([FromBody] CreateCourseRequest request)
     {
-        if (!ModelState.IsValid)
-        {
-            return ValidationProblem(ModelState);
-        }
+        // TODO 1: Chamar o service para criar o curso
+        // TODO 2: Retornar 201 Created usando CreatedAtAction
 
-        var course = await _courseService.CreateAsync(request);
-        return CreatedAtAction(nameof(GetById), new { id = course.Id }, course);
+        await Task.CompletedTask;
+        return StatusCode(StatusCodes.Status501NotImplemented, "Endpoint será implementado durante a aula.");
     }
 
     [HttpPut("{id:guid}")]
